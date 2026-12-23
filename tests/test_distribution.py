@@ -105,6 +105,18 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(dist.metadata_version, "2.2")
         self.assertEqual(list(dist), [x[1] for x in HEADER_ATTRS_2_2])
 
+    def test_parse_License_File_multiple(self):
+        # PEP 639 names the header "License-File" and repeats it per file.
+        dist = self._makeOne(None)
+        dist.parse(
+            "Metadata-Version: 2.4\n"
+            "License-Expression: MIT\n"
+            "License-File: LICENSE\n"
+            "License-File: licenses/NOTICE\n"
+        )
+        self.assertEqual(dist.license_expression, "MIT")
+        self.assertEqual(dist.license_files, ["LICENSE", "licenses/NOTICE"])
+
     def test_parse_Metadata_Version_unknown(self):
         dist = self._makeOne(None)
         dist.parse("Metadata-Version: 1.3")
