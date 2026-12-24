@@ -74,7 +74,7 @@ HEADER_ATTRS_2_2 = HEADER_ATTRS_2_1 + (  # PEP 643
 
 HEADER_ATTRS_2_4 = HEADER_ATTRS_2_2 + (  # PEP 639
     ("License-Expression", "license_expression", False),
-    ("License-Files", "license_files", True),
+    ("License-File", "license_files", True),
 )
 
 HEADER_ATTRS = {
